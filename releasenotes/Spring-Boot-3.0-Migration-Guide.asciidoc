@@ -1,0 +1,5 @@
+:guide: https://docs.spring.io/spring-boot/docs/2.0.9.RELEASE/reference/html
+:actuator-api: https://docs.spring.io/spring-boot/docs/2.0.9.RELEASE/actuator-api/html
+:gradle: https://docs.spring.io/spring-boot/docs/2.0.9.RELEASE/gradle-plugin/reference/html/
+:issue: https://github.com/spring-projects/spring-boot/issues
+
