@@ -5,7 +5,6 @@
 
 
 = Upgrading from Spring Boot 2.7
-
 Since this is a major release of Spring Boot, upgrading existing applications can be a little more involved that usual.
 We've put together a link:Spring-Boot-3.0-Migration-Guide[dedicated migration guide] to help you upgrade your existing Spring Boot 2.7 applications.
 
@@ -28,6 +27,7 @@ Spring Boot 3.0 also works well, and has been tested with JDK 19.
 
 === GraalVM Baseline and Native Build Tools
 Spring Boot requires Graal 22.3 or later and Native Build Tools Plugin 0.9.17 or later
+
 
 
 == Third-party Library Upgrades
@@ -102,11 +102,10 @@ Some notable dependency upgrades here include:
 
 
 === GraalVM Native Image Support
+Spring Boot 3.0 applications can now be converted into GraalVM native images which can provide significant memory and startup-up performance improvements.
+Supporting GraalVM Native Images has been a major engineering effort undertaken accross the entire Spring portfolio.
 
-
-This release represents the culmination of the efforts to support GraalVM native images in Spring Boot, Spring Framework, and the rest of the Spring portfolio. 
-See {docs}/native-image.html#native-image[the updated documentation] for more information on creating GraalVM native images with Spring Boot. 
-
+To get started with GraalVM native images, please see {docs}/native-image.html#native-image[the updated Spring Boot reference documentation]. 
 
 
 
