@@ -50,6 +50,17 @@ Please ensure that you aren't calling deprecated methods before upgrading.
 Once you have reviewed the state of your project and its dependencies, upgrade to the latest maintenance release of Spring Boot 4.0.
 
 
+=== Removed Support
+
+==== Jersey
+
+==== Undertow
+
+==== Pulsar Reactive
+
+==== Embedded Executable Uber Jar Launch Scripts
+
+
 
 === Module Dependencies
 
@@ -62,61 +73,163 @@ You will also need to make dependency modifications if your current application 
 The following table shows the "`starter`" POM you should be using to support a specific technology:
 
 
-[cols="1,2"]
+
+==== Core
+
+[cols="1,2,2"]
 |===
 | Technology |Main Dependency|Test Dependency
-
-| ActiveMQ 
-| `spring-boot-starter-activemq`
-| `spring-boot-starter-activemq-test`
-
-| Spring AMQP
-| `spring-boot-starter-amqp`
-| `spring-boot-starter-amqp-test`
-
-| Artemis
-| `spring-boot-starter-artemis`
-| `spring-boot-starter-artemis-test`
-
-| Spring Batch (with JDBC)
-| `spring-boot-starter-batch-jdbc`
-| `spring-boot-starter-batch-jdbc-test`
-
-| Spring Batch (without JDBC)
-| `spring-boot-starter-batch`
-| `spring-boot-starter-batch-test`
-
-| Spring's Caching Support
-| `spring-boot-starter-cache`
-| `spring-boot-starter-cache-test`
-
-| Cassandra
-| `spring-boot-starter-cassandra`
-| `spring-boot-starter-cassandra-test`
 
 | Cloud Foundry Support
 | `spring-boot-starter-cloudfoundry`
 | `spring-boot-starter-cloudfoundry-test`
 
+| Jakarta Validation 
+| `spring-boot-starter-validation`
+| `spring-boot-starter-validation-test`
+
+| Reactor
+| `spring-boot-starter-reactor`
+| `spring-boot-starter-reactor-test`
+|===
+
+
+
+==== Web Servers
+
+|===
+| Technology |Main Dependency|Test Dependency
+
+| Jetty
+| `spring-boot-starter-jetty`
+| _none_
+
+| Reactor Netty
+| `spring-boot-starter-reactor-netty`
+| _none_
+
+| Tomcat
+| `spring-boot-starter-tomcat`
+| _none_
+|===
+
+
+==== Web Clients
+
+|===
+| Technology |Main Dependency|Test Dependency
+
+| Spring's Imperative `RestClient` and `RestTemplate`
+| `spring-boot-starter-restclient`
+| `spring-boot-starter-restclient-test`
+
+| Spring's Reactive `WebClient`
+| `spring-boot-starter-webclient`
+| `spring-boot-starter-webclient-test`
+|===
+
+
+
+==== Web
+
+|===
+| Technology |Main Dependency|Test Dependency
+
+| Spring GraphQL
+| `spring-boot-starter-graphql`
+| `spring-boot-starter-graphql-test`
+
+| Spring HATEOAS
+| `spring-boot-starter-hateoas`
+| `spring-boot-starter-hateoas-test`
+
+| Spring Session Data Redis
+| `spring-boot-starter-session-data-redis`
+| `spring-boot-starter-session-data-redis-test`
+
+| Spring Session JDBC
+| `spring-boot-starter-session-jdbc`
+| `spring-boot-starter-session-jdbc-test`
+
+| Spring Web MVC
+| `spring-boot-starter-webmvc`
+| `spring-boot-starter-webmvc-test`
+
+| Spring WebFlux
+| `spring-boot-starter-webflux`
+| `spring-boot-starter-webflux-test`
+
+| Spring Webservices
+| `spring-boot-starter-webservices`
+| `spring-boot-starter-webservices-test`
+|===
+
+
+
+==== Data
+
+|===
+| Technology |Main Dependency|Test Dependency
+
+| Cassandra
+| `spring-boot-starter-cassandra`
+| `spring-boot-starter-cassandra-test`
+
 | Couchbase
 | `spring-boot-starter-couchbase`
 | `spring-boot-starter-couchbase-test`
 
-| Spring Data Cassandra
-| `spring-boot-starter-data-cassandra`
-| `spring-boot-starter-data-cassandra-test`
+| Elasticsearch
+| `spring-boot-starter-elasticsearch`
+| `spring-boot-starter-elasticsearch-test`
 
-| Spring Data Cassandra (Reactive)
-| `spring-boot-starter-data-cassandra-reactive`
-| `spring-boot-starter-data-cassandra-reactive-test`
+| Flyway
+| `spring-boot-starter-flyway`
+| `spring-boot-starter-flyway-test`
+
+| JDBC
+| `spring-boot-starter-jdbc`
+| `spring-boot-starter-jdbc-test`
+
+| jOOQ
+| `spring-boot-starter-jooq`
+| `spring-boot-starter-jooq-test`
+
+| Liquibase
+| `spring-boot-starter-liquibase`
+| `spring-boot-starter-liquibase-test`
+
+| LDAP
+| `spring-boot-starter-ldap`
+| `spring-boot-starter-ldap-test`
+
+| MongoDB
+| `spring-boot-starter-mongodb`
+| `spring-boot-starter-mongodb-test`
+
+| Neo4J
+| `spring-boot-starter-neo4j`
+| `spring-boot-starter-neo4j-test`
+
+| R2DBC
+| `spring-boot-starter-r2dbc`
+| `spring-boot-starter-r2dbc-test`
+|===
+
+
+
+==== Spring Data
+
+|===
+| Technology |Main Dependency|Test Dependency
+
+| Spring Data Cassandra
+| `spring-boot-starter-data-cassandra` or `spring-boot-starter-data-cassandra-reactive`
+| `spring-boot-starter-data-cassandra-test` or `spring-boot-starter-data-cassandra-reactive-test`
 
 | Spring Data Couchbase
-| `spring-boot-starter-data-couchbase` 
-| `spring-boot-starter-data-couchbase-test`
-
-| Spring Data Couchbase (Reactive)
-| `spring-boot-starter-data-couchbase-reactive`
-| `spring-boot-starter-data-couchbase-reactive-test`
+| `spring-boot-starter-data-couchbase` or `spring-boot-starter-data-couchbase-reactive`
+| `spring-boot-starter-data-couchbase-test` or  `spring-boot-starter-data-couchbase-reactive-test`
 
 | Spring Data Elasticsearch
 | `spring-boot-starter-data-elasticsearch`
@@ -135,12 +248,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | `spring-boot-starter-data-ldap-test`
 
 | Spring Data MonoDB
-| `spring-boot-starter-data-mongodb`
-| `spring-boot-starter-data-mongodb-test`
-
-| Spring Data MonoDB (Reactive)
-| `spring-boot-starter-data-mongodb-reactive`
-| `spring-boot-starter-data-mongodb-reactive-test`
+| `spring-boot-starter-data-mongodb` or `spring-boot-starter-data-mongodb-reactive`
+| `spring-boot-starter-data-mongodb-test` or `spring-boot-starter-data-mongodb-reactive-test`
 
 | Spring Data Neo4J
 | `spring-boot-starter-data-neo4j`
@@ -151,175 +260,187 @@ The following table shows the "`starter`" POM you should be using to support a s
 | `spring-boot-starter-data-r2dbc-test`
 
 | Spring Data Redis
-| `spring-boot-starter-data-redis`
-| `spring-boot-starter-data-redis-test`
-
-| Spring Data Redis (Reactive)
-| `spring-boot-starter-data-redis-reactive`
-| `spring-boot-starter-data-redis-reactive-test`
+| `spring-boot-starter-data-redis` or `spring-boot-starter-data-redis-reactive`
+| `spring-boot-starter-data-redis-test` or `spring-boot-starter-data-redis-reactive-test`
 
 | Spring Data REST
 | `spring-boot-starter-data-rest`
+| `spring-boot-starter-data-rest-test`
+|===
 
-| Elasticsearch
-| `spring-boot-starter-elasticsearch``
 
-| Flyway
-| `spring-boot-starter-flyway`
+==== IO
 
-| Freemarker 
-| `spring-boot-starter-freemarker`
-
-| Spring GraphQL
-| `spring-boot-starter-graphql`
-
-| Groovy Templates
-| `spring-boot-starter-groovy-templates`
-
-| GSON
-| `spring-boot-starter-gson`
-
-| Spring HATEOAS
-| `spring-boot-starter-hateoas`
+|===
+| Technology |Main Dependency|Test Dependency
 
 | Hazelcast
 | `spring-boot-starter-hazelcast`
-
-| Spring Integration
-| `spring-boot-starter-integration`
-
-| Jackson
-| `spring-boot-starter-jackson`
-
-| JDBC
-| `spring-boot-starter-jdbc`
-
-| Jersey
-| `spring-boot-starter-jersey`
-
-| Jetty
-| `spring-boot-starter-jetty`
-
-| JMS
-| `spring-boot-starter-jms`
-
-| jOOQ
-| `spring-boot-starter-jooq`
-
-| JSONB
-| `spring-boot-starter-jsonb`
-
-| Spring Kafka
-| `spring-boot-starter-kafka`
-
-| LDAP
-| `spring-boot-starter-ldap`
-
-| Liquibase
-| `spring-boot-starter-liquibase`
+| `spring-boot-starter-hazelcast-test`
 
 | Mail
 | `spring-boot-starter-mail`
-
-| MongoDB
-| `spring-boot-starter-mongodb`
-
-| Mustache
-| `spring-boot-starter-mustache`
-
-| Neo4J
-| `spring-boot-starter-neo4j`
-
-| Netty
-| `spring-boot-starter-netty`
-
-| Open Telemetry
-| `spring-boot-starter-opentelemetry`
-
-| Pulsar
-| `spring-boot-starter-pulsar` or `spring-boot-starter-pulsar-reactive`
+| `spring-boot-starter-mail-test`
 
 | Quartz
 | `spring-boot-starter-quartz`
+| `spring-boot-starter-quartz-test`
 
-| R2DBC
-| `spring-boot-starter-r2dbc`
+| SendGrid
+| `spring-boot-starter-sendgrid`
+| `spring-boot-starter-sendgrid-test`
 
-| Reactor
-| `spring-boot-starter-reactor`
+| Spring Caching Support
+| `spring-boot-starter-cache`
+| `spring-boot-starter-cache-test`
 
-| Reactor Netty
-| `spring-boot-starter-reactor-netty`
+| Spring Batch (with JDBC)
+| `spring-boot-starter-batch-jdbc`
+| `spring-boot-starter-batch-jdbc-test`
 
-| Spring's `RestClient` and `RestTemplate`
-| `spring-boot-starter-restclient`
+| Spring Batch (without JDBC)
+| `spring-boot-starter-batch`
+| `spring-boot-starter-batch-test`
+|===
+
+
+===== JSON
+
+|===
+| Technology |Main Dependency|Test Dependency
+
+| GSON
+| `spring-boot-starter-gson`
+| `spring-boot-starter-gson-test`
+
+| Jackson
+| `spring-boot-starter-jackson`
+| `spring-boot-starter-jackson-test`
+
+| JSONB
+| `spring-boot-starter-jsonb`
+| `spring-boot-starter-jsonb-test`
+|===
+
+
+==== Messaging
+
+|===
+| Technology |Main Dependency|Test Dependency
+
+| ActiveMQ 
+| `spring-boot-starter-activemq`
+| `spring-boot-starter-activemq-test`
+
+| Artemis
+| `spring-boot-starter-artemis`
+| `spring-boot-starter-artemis-test`
+
+| JMS
+| `spring-boot-starter-jms`
+| `spring-boot-starter-jms-test`
+
 
 | RSocket
 | `spring-boot-starter-rsocket`
+| `spring-boot-starter-rsocket-test`
 
-| Spring Security
-| `spring-boot-starter-security`
+| Spring AMQP
+| `spring-boot-starter-amqp`
+| `spring-boot-starter-amqp-test`
 
-| Spring Security OAuth Authorization Server
-| `spring-boot-starter-security-oauth2-authorization-server`
+| Spring Integration
+| `spring-boot-starter-integration`
+| `spring-boot-starter-integration-test`
 
-| Spring Security OAuth Client
-| `spring-boot-starter-security-oauth2-client`
+| Spring for Apache Kafka
+| `spring-boot-starter-kafka`
+| `spring-boot-starter-kafka-test`
 
-| Spring Security OAuth Resource Server
-| `spring-boot-starter-security-oauth2-resource-server`
-
-| Spring Security SAML
-| `spring-boot-starter-security-saml2`
-
-| Sendgrid
-| `spring-boot-starter-sendgrid`
-
-| Spring Session MongoDB
-| `spring-boot-starter-session-data-mongodb`
-
-| Spring Session Data Redis
-| `spring-boot-starter-session-data-redis`
-
-| Spring Session Hazelcast
-| `spring-boot-starter-session-hazelcast`
-
-| Spring Session JDBC
-| `spring-boot-starter-session-jdbc`
-
-| SQL Support
-| `spring-boot-starter-sql`
-
-| Thymeleaf
-| `spring-boot-starter-thymeleaf`
-
-| Tomcat
-| `spring-boot-starter-tomcat`
-
-| Undertow
-| `spring-boot-starter-undertow`
-
-| Jakarta Validation 
-| `spring-boot-starter-validation`
-
-| Spring's `WebClient`
-| `spring-boot-starter-webclient`
-
-| Spring WebFlux (Server side)
-| `spring-boot-starter-webflux`
-
-| Spring Web MVC
-| `spring-boot-starter-webmvc`
-
-| Spring Webservices
-| `spring-boot-starter-webservices`
+| Spring for Apache Pulsar
+| `spring-boot-starter-pulsar` 
+| `spring-boot-starter-pulsar-test` 
 
 | Websockets
 | `spring-boot-starter-websocket`
+| `spring-boot-starter-websocket-test`
+|===
+
+
+
+==== Security
+
+|===
+| Technology |Main Dependency|Test Dependency
+
+| Spring Security
+| `spring-boot-starter-security`
+| `spring-boot-starter-security-test`
+
+| Spring Security OAuth Authorization Server
+| `spring-boot-starter-security-oauth2-authorization-server`
+| `spring-boot-starter-security-oauth2-authorization-server-test`
+
+| Spring Security OAuth Client
+| `spring-boot-starter-security-oauth2-client`
+| `spring-boot-starter-security-oauth2-client-test`
+
+| Spring Security OAuth Resource Server
+| `spring-boot-starter-security-oauth2-resource-server`
+| `spring-boot-starter-security-oauth2-resource-server-test`
+
+| Spring Security SAML
+| `spring-boot-starter-security-saml2`
+| `spring-boot-starter-security-saml2-test`
+|===
+
+
+
+==== Templating
+
+|===
+| Technology |Main Dependency|Test Dependency
+
+| Freemarker 
+| `spring-boot-starter-freemarker`
+| `spring-boot-starter-freemarker-test`
+
+| Groovy Templates
+| `spring-boot-starter-groovy-templates`
+| `spring-boot-starter-groovy-templates-test`
+
+| Mustache
+| `spring-boot-starter-mustache`
+| `spring-boot-starter-mustache-test`
+
+| Thymeleaf
+| `spring-boot-starter-thymeleaf`
+| `spring-boot-starter-thymeleaf-test`
+|===
+
+
+
+==== Metrics and Monitoring
+
+|===
+| Technology |Main Dependency|Test Dependency
+
+| Open Telemetry
+| `spring-boot-starter-opentelemetry`
+| `spring-boot-starter-opentelemetry-test`
 
 | Zipkin
 | `spring-boot-starter-zipkin`
+| `spring-boot-starter-zipkin-test`
 |===
+
+
+
+==== TODO
+
+
+
+
 
 
 If you prefer to not use "`starter`" POMs, you can instead declare direct module dependencies:
@@ -573,135 +694,21 @@ spring-boot-starter-aspectj-test
 
 spring-boot-starter-classic
 
-spring-boot-starter-cloudfoundry
-spring-boot-starter-cloudfoundry-test
-
-spring-boot-starter-data-neo4j
-spring-boot-starter-data-neo4j-test
-spring-boot-starter-data-r2dbc
-spring-boot-starter-data-r2dbc-test
-spring-boot-starter-data-redis
-spring-boot-starter-data-redis-reactive
-spring-boot-starter-data-redis-reactive-test
-spring-boot-starter-data-redis-test
-spring-boot-starter-data-rest
-spring-boot-starter-data-rest-test
-spring-boot-starter-elasticsearch
-spring-boot-starter-elasticsearch-test
-spring-boot-starter-flyway
-spring-boot-starter-flyway-test
-spring-boot-starter-freemarker
-spring-boot-starter-freemarker-test
-spring-boot-starter-graphql
-spring-boot-starter-graphql-test
-spring-boot-starter-groovy-templates
-spring-boot-starter-groovy-templates-test
-spring-boot-starter-grpc
-spring-boot-starter-grpc-client
-spring-boot-starter-grpc-server
-spring-boot-starter-grpc-server-web
-spring-boot-starter-gson
-spring-boot-starter-gson-test
-spring-boot-starter-hateoas
-spring-boot-starter-hateoas-test
-spring-boot-starter-hazelcast
-spring-boot-starter-hazelcast-test
-spring-boot-starter-integration
-spring-boot-starter-integration-test
-spring-boot-starter-jackson
-spring-boot-starter-jackson-test
-spring-boot-starter-jdbc
-spring-boot-starter-jdbc-test
-spring-boot-starter-jetty
-spring-boot-starter-jetty-test
-spring-boot-starter-jms
-spring-boot-starter-jms-test
-spring-boot-starter-jooq
-spring-boot-starter-jooq-test
-spring-boot-starter-json
-spring-boot-starter-jsonb
-spring-boot-starter-jsonb-test
-spring-boot-starter-kafka
-spring-boot-starter-kafka-test
 spring-boot-starter-kotlin-serialization
 spring-boot-starter-kotlin-serialization-test
-spring-boot-starter-ldap
-spring-boot-starter-ldap-test
-spring-boot-starter-liquibase
-spring-boot-starter-liquibase-test
-spring-boot-starter-log4j2
-spring-boot-starter-logback
-spring-boot-starter-logging
-spring-boot-starter-mail
-spring-boot-starter-mail-test
-spring-boot-starter-mongodb
-spring-boot-starter-mongodb-test
-spring-boot-starter-mustache
-spring-boot-starter-mustache-test
-spring-boot-starter-neo4j
-spring-boot-starter-neo4j-test
+
+
+
+
+
+=== Deprecated
+
 spring-boot-starter-oauth2-authorization-server
 spring-boot-starter-oauth2-client
 spring-boot-starter-oauth2-resource-server
-spring-boot-starter-opentelemetry
-spring-boot-starter-opentelemetry-test
-spring-boot-starter-parent
-spring-boot-starter-pulsar
-spring-boot-starter-pulsar-reactive
-spring-boot-starter-pulsar-reactive-test
-spring-boot-starter-pulsar-test
-spring-boot-starter-quartz
-spring-boot-starter-quartz-test
-spring-boot-starter-r2dbc
-spring-boot-starter-r2dbc-test
-spring-boot-starter-reactor
-spring-boot-starter-reactor-netty
-spring-boot-starter-reactor-netty-test
-spring-boot-starter-reactor-test
-spring-boot-starter-restclient
-spring-boot-starter-restclient-test
-spring-boot-starter-rsocket
-spring-boot-starter-rsocket-test
-spring-boot-starter-security
-spring-boot-starter-security-oauth2-authorization-server
-spring-boot-starter-security-oauth2-authorization-server-test
-spring-boot-starter-security-oauth2-client
-spring-boot-starter-security-oauth2-client-test
-spring-boot-starter-security-oauth2-resource-server
-spring-boot-starter-security-oauth2-resource-server-test
-spring-boot-starter-security-saml2
-spring-boot-starter-security-saml2-test
-spring-boot-starter-security-test
-spring-boot-starter-sendgrid
-spring-boot-starter-sendgrid-test
-spring-boot-starter-session-data-redis
-spring-boot-starter-session-data-redis-test
-spring-boot-starter-session-jdbc
-spring-boot-starter-session-jdbc-test
-spring-boot-starter-sql
-spring-boot-starter-sql-test
-spring-boot-starter-test
-spring-boot-starter-test-classic
-spring-boot-starter-thymeleaf
-spring-boot-starter-thymeleaf-test
-spring-boot-starter-tomcat
-spring-boot-starter-tomcat-test
-spring-boot-starter-validation
-spring-boot-starter-validation-test
 spring-boot-starter-web
 spring-boot-starter-web-services
-spring-boot-starter-webclient
-spring-boot-starter-webclient-test
-spring-boot-starter-webflux
-spring-boot-starter-webflux-test
-spring-boot-starter-webmvc
-spring-boot-starter-webmvc-test
-spring-boot-starter-webservices
-spring-boot-starter-webservices-test
-spring-boot-starter-websocket
-spring-boot-starter-websocket-test
-spring-boot-starter-zipkin
-spring-boot-starter-zipkin-test
+
 
 
 
@@ -765,3 +772,9 @@ The `MockitoTestExecutionListener` deprecated in Spring Boot 3.4 has been remove
 This might catch a few users out since the listener was only indirectly used and so deprecation warnings were easy to miss.
 
 If you find your `@Mock` or `@Captor` annotated fields aren't working as expected, you should use `MockitoExtension` from Mockito itself.
+
+
+TODO
+
+Jersey Gone
+Untertow gone
