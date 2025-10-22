@@ -8,10 +8,6 @@ If you are using this annotation, you should migrate to either `OptionalParamete
 
 
 
-=== Removed Support for Undertow
-
-Spring Boot 4.0 requires a Servlet 6.1 baseline, with which Undertow is not yet compatible. As a result, Undertow support is dropped, including the Undertow starter and the ability to use Undertow as an embedded server. We do not recommend deploying Spring Boot 4.0 applications to a non-Servlet 6.1 compliant container.
-
 
 
 === Elasticsearch Client
@@ -268,18 +264,7 @@ The dependency management for Hibernate has been harmonized to take relocations 
 
 
 
-=== Spring Pulsar Reactive
 
-Following the decision of removing reactor support in Spring Pulsar, Spring Boot no longer manages the reactive Pulsar client.
-Auto-configurations for Spring Pulsar Reactive has been removed as well.
-
-
-
-=== Embedded Launch Scripts
-
-Support for embedded launch scripts, used to create "fully executable" jar files, has been removed.
-The support was specific to Unix-like operating systems and had a number of limitations, most notably conflicting with the {boot-docs}/reference/packaging/efficient.html[recommendations for efficient deployments].
-If you still require similar functionality, we recommend looking at alternatives such as https://docs.gradle.org/current/userguide/application_plugin.html[Gradle's application plugin].
 
 
 === DevTools Live Reload Support
@@ -294,3 +279,69 @@ If you want to use live reload please set `spring.devtools.livereload.enabled` t
 
 The minimum supported version of the CycloneDX Gradle plugin is now 3.0.0.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=== TestRestTemplate
+
+In the event of a compilation failure in your tests for `TestRestTemplate`, add a test-scoped dependency on `org.springframework.boot:spring-boot-resttestclient` and import `org.springframework.boot.resttestclient.TestRestTemplate`.
+
+
+
+=== MongoDB
+
+Some properties for configuring MongoDB have been updated so that their names reflect whether or not Spring Data MongoDB is required.
+Many properties who names previously began with `spring.data.mongodb` now begin with `spring.mongodb`:
+
+* `spring.mongodb.additional-hosts`
+* `spring.mongodb.authentication-database`
+* `spring.mongodb.database`
+* `spring.mongodb.host`
+* `spring.mongodb.password`
+* `spring.mongodb.port`
+* `spring.mongodb.protocol`
+* `spring.mongodb.replica-set-name`
+* `spring.mongodb.representation.uuid`
+* `spring.mongodb.ssl.bundle`
+* `spring.mongodb.ssl.enabled`
+* `spring.mongodb.uri`
+* `spring.mongodb.username`
+
+Additionally, management-related properties have been renamed use `mongodb` rather than `mongo` in their names:
+
+* `management.health.mongodb.enabled`
+* `management.metrics.mongodb.command.enabled`
+* `management.metrics.mongodb.connectionpool.enabled`
+
+The following properties that require Spring Data MongoDB are unchanged:
+
+* `spring.data.mongodb.auto-index-creation`
+* `spring.data.mongodb.field-naming-strategy`
+* `spring.data.mongodb.gridfs.bucket`
+* `spring.data.mongodb.gridfs.database`
+* `spring.data.mongodb.repositories.type`
+
+
+=== Mockito Captor and Mock Annotations
+
+The `MockitoTestExecutionListener` deprecated in Spring Boot 3.4 has been removed in this release.
+This might catch a few users out since the listener was only indirectly used and so deprecation warnings were easy to miss.
+
+If you find your `@Mock` or `@Captor` annotated fields aren't working as expected, you should use `MockitoExtension` from Mockito itself.
