@@ -1,0 +1,296 @@
+
+
+=== Removed Support for javax.annotations.NonNull and org.springframework.lang.Nullable
+
+Actuator endpoint parameters no longer can use `javax.annotations.NonNull` to declare that a parameter is optional.
+This includes the now deprecated `org.springframework.lang.Nullable`.
+If you are using this annotation, you should migrate to either `OptionalParameter`, or `org.jspecify.annotations.Nullable`.
+
+
+
+=== Removed Support for Undertow
+
+Spring Boot 4.0 requires a Servlet 6.1 baseline, with which Undertow is not yet compatible. As a result, Undertow support is dropped, including the Undertow starter and the ability to use Undertow as an embedded server. We do not recommend deploying Spring Boot 4.0 applications to a non-Servlet 6.1 compliant container.
+
+
+
+=== Elasticsearch Client
+
+In response to changes in Elasticsearch, auto-configuration for the now-deprecated low-level Elasticsearch `RestClient` has been replaced with auto-configuration for the new https://www.elastic.co/docs/reference/elasticsearch/clients/java/transport/rest5-client/[`Rest5Client`].
+If you were using Spring Boot's `RestClientBuilderCustomizer` to customize the client, you must now use `Rest5ClientBuilderCustomizer` instead.
+
+As part of the changes in Elasticsearch, the client code has been consolidated in the `co.elastic.clients:elasticsearch-java` module, including built-in sniffer support.
+The `org.elasticsearch.client:elasticsearch-rest-client` and `org.elasticsearch.client:elasticsearch-rest-client-sniffer` modules are no longer required and Spring Boot's dependency management for them has been removed.
+
+Support for the higher-level `ElasticsearchClient` and the Spring Data Elasticsearch-provided `ReactiveElasticsearchClient` remains. It has been updated to use the new low-level client.
+
+
+
+=== Kafka Streams Customization
+
+Spring Boot's `StreamBuilderFactoryBeanCustomizer` has been removed in favor of Spring Kafka's `StreamsBuilderFactoryBeanConfigurer`.
+When migrating to the new configurer, be aware that it implements `Ordered` with a default value of `0`.
+
+
+
+=== JSpecify Nullability annotations
+
+Spring Boot 4.0.0-M2 adds JSpecify nullability annotations. If you're using a null checker in your build or using Kotlin, this could lead to compilation failures because of now nullable or non-nullable types.
+
+
+
+=== Logback Default Charset
+
+The default Charset for Logback has been harmonized with the behavior of Log4j2.
+By default, the charset of a log file is `UTF-8`.
+For console log, we use the `Console#charset()` if it is available, otherwise we use `UTF-8`.
+
+
+
+
+=== Jackson
+
+Spring Boot now uses Jackson 3 as its preferred JSON library.
+Jackson 3 uses new group IDs and package names with `com.fasterxml.jackson` becoming `tools.jackson`.
+An exception to this is the `jackson-annotations` module which continues to use the `com.fasterxml.jackson.core` group ID and `com.fasterxml.jackson.annotation` package.
+To learn more about the changes in Jackson 3, refer to the https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0#major-changesfeatures-in-30[Jackson wiki].
+
+For libraries that require Jackson 2, dependency management for Jackson 2 remains and a manually configured Jackson 2 `ObjectMapper` can be used alongside Boot's auto-configuration for Jackson 3 if needed.
+
+A number of classes have been renamed for consistency with Jackson 3:
+
+* `JsonObjectSerializer` to `ObjectValueSerializer`.
+* `JsonValueDeserializer` to `ObjectValueDeserializer`.
+* `Jackson2ObjectMapperBuilderCustomizer` to `JsonMapperBuilderCustomizer`.
+
+
+
+=== AOP starter renamed to AspectJ
+
+To clarify the scope of `spring-boot-starter-aop`, it has been renamed to `spring-boot-starter-aspectj`.
+If you have added the starter explicitly in your application, please review if you actually need it before using the replacement.
+
+If your application does not use AspectJ, typically an annotation in the `org.aspectj.lang.annotation` package, you probably do not need the starter at all.
+
+
+
+=== MongoDB UUID and BigDecimal Representations
+
+Spring Data MongoDB no longer provide defaults for UUID and BigInteger/BigDecimal representations.
+This aligns with the driver recommendation to not favor a particular representation for UUID or BigInteger/BigDecimal to avoid representation changes caused by upgrades to a newer Spring Data version.
+
+An explicit configuration is expected and the representations can be set using the `spring.mongodb.representation.uuid` and `spring.data.mongodb.representation.big-decimal` properties, respectively.
+
+
+
+=== Dependency Management for Spring Retry
+
+With the portfolio moving from Spring Retry to new core features of {framework-api-docs}/core/retry/package-summary.html[Spring Framework], dependency management for Spring Retry has been removed.
+
+If your application still relies on Spring Retry, an explicit version is now required.
+Please consider moving your use of Spring Retry to Spring Framework.
+
+
+
+=== Spring Kafka Retry Features
+
+Spring Kafka has moved its retry capabilities from Spring Retry to {framework-api-docs}/core/retry/package-summary.html[Spring Framework].
+
+As a result, `spring.kafka.retry.topic.backoff.random` has been removed in favor of `spring.kafka.retry.topic.backoff.jitter`.
+The latter provides more flexibility over the former. See {boot-docs}/appendix/application-properties/index.html#application-properties.integration.spring.kafka.retry.topic.backoff.jitter[the documentation] for more details.
+
+
+
+=== Spring AMQP Retry Features
+
+Spring AMQP has moved its retry capabilities from Spring Retry to {framework-api-docs}/core/retry/package-summary.html[Spring Framework].
+
+Spring Boot offers a customization hook-point for retry features used by the `RetryTemplate` and message listeners.
+To make it more explicit, two dedicated customizers have been introduced: `RabbitTemplateRetrySettingsCustomizer`, and `RabbitListenerRetrySettingsCustomizer`.
+
+If you were using `RabbitRetryTemplateCustomizer` to customize the retry settings according to a target, you will need to migrate to either of those interfaces.
+
+
+
+=== Property Mapper API Changes
+
+The `PropertyMapper` class no longer calls adapter or predicate methods by default when the source value is `null`.
+This has removed the need for the `alwaysApplyingNotNull()` method which has been removed.
+
+If you need to perform a mapping even for `null` values you can use the new `always()` method.
+
+For example,
+
+[,java]
+----
+map.from(source::method).to(destination::method);
+----
+    
+Will not call `destination.method(...)` if `source.method()` returns `null`.
+    
+Where as:
+
+[,java]
+----
+map.from(source::method).always().to(destination::method);
+----
+    
+Will call  `destination.method(null)` if `source.method()` returns `null`.
+
+If you use the `PropertyMapper`, you might want to review https://github.com/spring-projects/spring-boot/commit/239f384ac0893d151b89f204886874c6adb00001[commit `239f384ac0`] which shows how Spring Boot itself adapted to the new API.
+
+
+=== Optional Actuator Endpoint Parameters
+
+Optional actuator endpoint parameters must now be annotated with JSpecify's `@Nullable`.
+The previously introduced `@OptionalParameter` has been removed in this milestone.
+If you were using it, please use `org.jspecify.annotations.Nullable` instead.
+
+
+
+=== Dependency Management for Spring Authorization Server
+
+Spring Authorization Server is now https://spring.io/blog/2025/09/11/spring-authorization-server-moving-to-spring-security-7-0[part of Spring Security].
+Explicit dependency management has been removed in favor of what's already provided by Spring Security.
+
+As a result, you can no longer override the version of Spring Authorization Server using the `spring-authorization-server.version` property.
+If you need to do this going forward, use `spring-security.version`.
+
+
+
+=== Liveness and Readiness Probes
+
+The liveness and readiness probes are now enabled by default.
+This means the health endpoint now exposes the `liveness` and `readiness` groups by default.
+
+If you do not need those probes, you can disable them by using the `management.endpoint.health.probes.enabled` property.
+
+
+
+=== Persistence Modules
+
+A new `spring-boot-persistence` module has been created to house general persistence-related code and properties.
+Users of `@EntityScan` should adapt their imports to `org.springframework.boot.persistence.autoconfigure.EntityScan`.
+
+The `spring.dao.exceptiontranslation.enabled` property is no longer supported.
+Please use `spring.persistence.exceptiontranslation.enabled` instead.
+
+
+=== BootstrapRegistry and EnvironmentPostProcessor package changes
+
+The `BootstrapRegistry` and related classes have moved form `org.springframework.boot` to `org.springframework.boot.bootstrap`. The `EnvironmentPostProcessor` interface has also moved from `org.springframework.boot.env` to `org.springframework.boot`.
+
+If you have deep integrations with Spring Boot you may need to update both your code and your `spring.factories` files.
+
+
+
+
+=== Fonts Added to Common Static Locations
+
+If you use `PathRequest#toStaticResources`, please be advised that this release adds a location to `/fonts/+++**+++`.
+With no change on your end, this path will have the same security settings as what you had previously configured.
+
+If you don't want that location to be included, you can exclude it like any other location:
+
+[,java]
+----
+pathRequest.toStaticResources().atCommonLocations().excluding(StaticResourceLocation.FONTS);
+----
+
+
+
+=== Classic Uber-Jar Loader Support
+
+The classic uber-jar loader has been removed from this release.
+You should remove any loader implementation configuration from your build file.
+
+For maven this means removing the following:
+
+```xml
+<loaderImplementation>CLASSIC</loaderImplementation>
+```
+
+For Gradle, it will be lines similar to:
+
+```groovy
+loaderImplementation = org.springframework.boot.loader.tools.LoaderImplementation.CLASSIC
+```
+
+
+=== Optional Dependencies in Maven
+
+Optional dependencies are no longer included in uber jars.
+If you need them, you can use the configuration setting `<includeOptional>true</includeOptional>`
+
+
+
+=== Jackson
+
+The JSON-specific `spring.jackson.read.\*` and `spring.jackson.write.*` properties have moved beneath `spring.jackson.json.read` and `spring.jackson.json.write` respectively.
+
+To help with migrating from Jackson 2 to Jackson 3, the `spring.jackson.use-jackson2-defaults` property has been introduced. When set to `true`, the auto-configured `JsonMapper` will have defaults that align as closely as possible with those of Jackson 2 in Spring Boot 3.x.
+
+`@JsonComponent`, `@JsonMixin, and related supporting classes have been renamed to clarify that they are specific to Jackson and are not, necessarily, limited to JSON. `@JsonComponent` is now `@JacksonComponent` and `@JsonMixin` is now `@JacksonMixin`. Supporting classes have been renamed in the same manner replacing `Json` with `Jackson`.
+
+
+
+=== Spring Session
+
+The properties for Spring Session Data Redis and Spring Session Data MongoDB have been renamed to reflect the dependencies on Spring Data Redis and Spring Data MongoDB respectively.
+Properties that previously began with `spring.session.redis` now begin with `spring.session.data.redis`. Similarly, properties that previously began with `spring.session.mongodb` now begin with `spring.session.data.mongodb`.
+
+=== `HttpMessageConverters` deprecation
+
+This release deprecates Spring Boot's `HttpMessageConverters` because https://github.com/spring-projects/spring-framework/issues/33894[Spring Framework improved the converter configuration in the traditional stack]. `HttpMessageConverters` had several issues, including the fact that it conflates client and server converters.
+
+If your application declares a custom `org.springframework.boot.http.converter.autoconfigure.HttpMessageConverters` bean, this is still supported but the type itself is deprecated. Instead, your application can declare one or more `ClientHttpMessageConvertersCustomizer` and `ServerHttpMessageConvertersCustomizer` that will let you customize converters in a flexible way.
+
+
+
+=== Transaction Support
+
+The `spring-boot-tx` module has been renamed to `spring-boot-transaction`.
+
+
+
+=== Spock Integration
+
+Spring Boot's Spock integration has been removed as Spock does not yet support Groovy 5.
+
+
+
+=== Hibernate Dependency Management
+
+The dependency management for Hibernate has been harmonized to take relocations into account:
+
+* `hibernate-jpamodelgen` is replaced by `hibernate-processor`.
+* `hibernate-proxool` and `hibernate-vibur` are no longer published.
+
+
+
+=== Spring Pulsar Reactive
+
+Following the decision of removing reactor support in Spring Pulsar, Spring Boot no longer manages the reactive Pulsar client.
+Auto-configurations for Spring Pulsar Reactive has been removed as well.
+
+
+
+=== Embedded Launch Scripts
+
+Support for embedded launch scripts, used to create "fully executable" jar files, has been removed.
+The support was specific to Unix-like operating systems and had a number of limitations, most notably conflicting with the {boot-docs}/reference/packaging/efficient.html[recommendations for efficient deployments].
+If you still require similar functionality, we recommend looking at alternatives such as https://docs.gradle.org/current/userguide/application_plugin.html[Gradle's application plugin].
+
+
+=== DevTools Live Reload Support
+
+DevTools Live Reload support is now disabled by default.
+If you want to use live reload please set `spring.devtools.livereload.enabled` to `true`.
+
+
+
+
+=== Cyclone DX Gradle Plugin
+
+The minimum supported version of the CycloneDX Gradle plugin is now 3.0.0.
+

@@ -1,5 +1,6 @@
 :docs-version: 4.0-SNAPSHOT
 :docs: https://docs.spring.io/spring-boot/{docs-version}
+:previous-docs: https://docs.spring.io/spring-boot/3.5
 :issue: https://github.com/spring-projects/spring-boot/issues
 
 This document is meant to help you migrate your application to Spring Boot 4.0.
@@ -12,6 +13,7 @@ It will be completed when Spring Boot 4.0.0 is released.
 
 
 === Upgrade to the Latest `3.5.x` Version
+
 Before you start the upgrade, make sure to upgrade to the latest available `3.5.x` version. 
 This will make sure that you are building against the most recent dependencies of that line.
 
@@ -19,12 +21,14 @@ Please take time to review any calls you might be making to deprecated methods a
 
 
 === Review Dependencies
+
 The move to Spring Boot 4 will upgrade a number of dependencies and might require work on your end.
-You can review https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html[dependency management for `3.5.x`] with {docs}/appendix/dependency-versions/coordinates.html[dependency management for `4.0.x`] to asses how your project is affected.
+You can review {previous-docs}/appendix/dependency-versions/coordinates.html[dependency management for `3.5.x`] with {docs}/appendix/dependency-versions/coordinates.html[dependency management for `4.0.x`] to asses how your project is affected.
 
 
 
 === Review System Requirements
+
 Spring Boot 4.0 requires Java 17 or later.
 Using the latest LTS release of Java is encouraged.
 
@@ -35,17 +39,20 @@ If you manage dependencies directly, you also need to ensure that you use Spring
 
 
 === Review Deprecations from Spring Boot 3.x
+
 Classes, methods and properties that were deprecated in Spring Boot 3.x have been removed in this release.
 Please ensure that you aren't calling deprecated methods before upgrading.
 
 
 
 == Upgrade to Spring Boot 4
+
 Once you have reviewed the state of your project and its dependencies, upgrade to the latest maintenance release of Spring Boot 4.0.
 
 
 
 === Module Dependencies
+
 Spring Boot 4.0 has a new modular design and now ships smaller focused modules rather than several large jars.
 If your application uses Spring Boot "`starter`" POMs, most of your dependencies should be correct and your application will work as before.
 
@@ -57,61 +64,99 @@ The following table shows the "`starter`" POM you should be using to support a s
 
 [cols="1,2"]
 |===
-| Technology |Dependency
+| Technology |Main Dependency|Test Dependency
 
 | ActiveMQ 
 | `spring-boot-starter-activemq`
+| `spring-boot-starter-activemq-test`
 
 | Spring AMQP
 | `spring-boot-starter-amqp`
+| `spring-boot-starter-amqp-test`
 
 | Artemis
 | `spring-boot-starter-artemis`
+| `spring-boot-starter-artemis-test`
 
-| Spring Batch
+| Spring Batch (with JDBC)
+| `spring-boot-starter-batch-jdbc`
+| `spring-boot-starter-batch-jdbc-test`
+
+| Spring Batch (without JDBC)
 | `spring-boot-starter-batch`
+| `spring-boot-starter-batch-test`
 
 | Spring's Caching Support
 | `spring-boot-starter-cache`
+| `spring-boot-starter-cache-test`
 
 | Cassandra
 | `spring-boot-starter-cassandra`
+| `spring-boot-starter-cassandra-test`
 
 | Cloud Foundry Support
 | `spring-boot-starter-cloudfoundry`
+| `spring-boot-starter-cloudfoundry-test`
 
 | Couchbase
 | `spring-boot-starter-couchbase`
+| `spring-boot-starter-couchbase-test`
 
 | Spring Data Cassandra
-| `spring-boot-starter-data-cassandra` or `spring-boot-starter-data-cassandra-reactive`
+| `spring-boot-starter-data-cassandra`
+| `spring-boot-starter-data-cassandra-test`
+
+| Spring Data Cassandra (Reactive)
+| `spring-boot-starter-data-cassandra-reactive`
+| `spring-boot-starter-data-cassandra-reactive-test`
 
 | Spring Data Couchbase
-| `spring-boot-starter-data-couchbase` or  `spring-boot-starter-data-couchbase-reactive`
+| `spring-boot-starter-data-couchbase` 
+| `spring-boot-starter-data-couchbase-test`
+
+| Spring Data Couchbase (Reactive)
+| `spring-boot-starter-data-couchbase-reactive`
+| `spring-boot-starter-data-couchbase-reactive-test`
 
 | Spring Data Elasticsearch
 | `spring-boot-starter-data-elasticsearch`
+| `spring-boot-starter-data-elasticsearch-test`
 
 | Spring Data JDBC
 | `spring-boot-starter-data-jdbc`
+| `spring-boot-starter-data-jdbc-test`
 
-| Spring Data JPA + Hibernate
+| Spring Data JPA (using Hibernate)
 | `spring-boot-starter-data-jpa`
+| `spring-boot-starter-data-jpa-test`
 
 | Spring Data LDAP
 | `spring-boot-starter-data-ldap`
+| `spring-boot-starter-data-ldap-test`
 
 | Spring Data MonoDB
-| `spring-boot-starter-data-mongodb` or  `spring-boot-starter-data-mongodb-reactive`
+| `spring-boot-starter-data-mongodb`
+| `spring-boot-starter-data-mongodb-test`
+
+| Spring Data MonoDB (Reactive)
+| `spring-boot-starter-data-mongodb-reactive`
+| `spring-boot-starter-data-mongodb-reactive-test`
 
 | Spring Data Neo4J
 | `spring-boot-starter-data-neo4j`
+| `spring-boot-starter-data-neo4j-test`
 
 | Spring Data R2DBC
 | `spring-boot-starter-data-r2dbc`
+| `spring-boot-starter-data-r2dbc-test`
 
 | Spring Data Redis
-| `spring-boot-starter-data-redis` or `spring-boot-starter-data-redis-reactive`
+| `spring-boot-starter-data-redis`
+| `spring-boot-starter-data-redis-test`
+
+| Spring Data Redis (Reactive)
+| `spring-boot-starter-data-redis-reactive`
+| `spring-boot-starter-data-redis-reactive-test`
 
 | Spring Data REST
 | `spring-boot-starter-data-rest`
@@ -511,7 +556,157 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 
 
 
+
+
+
+README.adoc
+spring-boot-starter
+
+spring-boot-starter-actuator
+spring-boot-starter-actuator-test
+
+spring-boot-starter-artemis
+spring-boot-starter-artemis-test
+
+spring-boot-starter-aspectj
+spring-boot-starter-aspectj-test
+
+spring-boot-starter-classic
+
+spring-boot-starter-cloudfoundry
+spring-boot-starter-cloudfoundry-test
+
+spring-boot-starter-data-neo4j
+spring-boot-starter-data-neo4j-test
+spring-boot-starter-data-r2dbc
+spring-boot-starter-data-r2dbc-test
+spring-boot-starter-data-redis
+spring-boot-starter-data-redis-reactive
+spring-boot-starter-data-redis-reactive-test
+spring-boot-starter-data-redis-test
+spring-boot-starter-data-rest
+spring-boot-starter-data-rest-test
+spring-boot-starter-elasticsearch
+spring-boot-starter-elasticsearch-test
+spring-boot-starter-flyway
+spring-boot-starter-flyway-test
+spring-boot-starter-freemarker
+spring-boot-starter-freemarker-test
+spring-boot-starter-graphql
+spring-boot-starter-graphql-test
+spring-boot-starter-groovy-templates
+spring-boot-starter-groovy-templates-test
+spring-boot-starter-grpc
+spring-boot-starter-grpc-client
+spring-boot-starter-grpc-server
+spring-boot-starter-grpc-server-web
+spring-boot-starter-gson
+spring-boot-starter-gson-test
+spring-boot-starter-hateoas
+spring-boot-starter-hateoas-test
+spring-boot-starter-hazelcast
+spring-boot-starter-hazelcast-test
+spring-boot-starter-integration
+spring-boot-starter-integration-test
+spring-boot-starter-jackson
+spring-boot-starter-jackson-test
+spring-boot-starter-jdbc
+spring-boot-starter-jdbc-test
+spring-boot-starter-jetty
+spring-boot-starter-jetty-test
+spring-boot-starter-jms
+spring-boot-starter-jms-test
+spring-boot-starter-jooq
+spring-boot-starter-jooq-test
+spring-boot-starter-json
+spring-boot-starter-jsonb
+spring-boot-starter-jsonb-test
+spring-boot-starter-kafka
+spring-boot-starter-kafka-test
+spring-boot-starter-kotlin-serialization
+spring-boot-starter-kotlin-serialization-test
+spring-boot-starter-ldap
+spring-boot-starter-ldap-test
+spring-boot-starter-liquibase
+spring-boot-starter-liquibase-test
+spring-boot-starter-log4j2
+spring-boot-starter-logback
+spring-boot-starter-logging
+spring-boot-starter-mail
+spring-boot-starter-mail-test
+spring-boot-starter-mongodb
+spring-boot-starter-mongodb-test
+spring-boot-starter-mustache
+spring-boot-starter-mustache-test
+spring-boot-starter-neo4j
+spring-boot-starter-neo4j-test
+spring-boot-starter-oauth2-authorization-server
+spring-boot-starter-oauth2-client
+spring-boot-starter-oauth2-resource-server
+spring-boot-starter-opentelemetry
+spring-boot-starter-opentelemetry-test
+spring-boot-starter-parent
+spring-boot-starter-pulsar
+spring-boot-starter-pulsar-reactive
+spring-boot-starter-pulsar-reactive-test
+spring-boot-starter-pulsar-test
+spring-boot-starter-quartz
+spring-boot-starter-quartz-test
+spring-boot-starter-r2dbc
+spring-boot-starter-r2dbc-test
+spring-boot-starter-reactor
+spring-boot-starter-reactor-netty
+spring-boot-starter-reactor-netty-test
+spring-boot-starter-reactor-test
+spring-boot-starter-restclient
+spring-boot-starter-restclient-test
+spring-boot-starter-rsocket
+spring-boot-starter-rsocket-test
+spring-boot-starter-security
+spring-boot-starter-security-oauth2-authorization-server
+spring-boot-starter-security-oauth2-authorization-server-test
+spring-boot-starter-security-oauth2-client
+spring-boot-starter-security-oauth2-client-test
+spring-boot-starter-security-oauth2-resource-server
+spring-boot-starter-security-oauth2-resource-server-test
+spring-boot-starter-security-saml2
+spring-boot-starter-security-saml2-test
+spring-boot-starter-security-test
+spring-boot-starter-sendgrid
+spring-boot-starter-sendgrid-test
+spring-boot-starter-session-data-redis
+spring-boot-starter-session-data-redis-test
+spring-boot-starter-session-jdbc
+spring-boot-starter-session-jdbc-test
+spring-boot-starter-sql
+spring-boot-starter-sql-test
+spring-boot-starter-test
+spring-boot-starter-test-classic
+spring-boot-starter-thymeleaf
+spring-boot-starter-thymeleaf-test
+spring-boot-starter-tomcat
+spring-boot-starter-tomcat-test
+spring-boot-starter-validation
+spring-boot-starter-validation-test
+spring-boot-starter-web
+spring-boot-starter-web-services
+spring-boot-starter-webclient
+spring-boot-starter-webclient-test
+spring-boot-starter-webflux
+spring-boot-starter-webflux-test
+spring-boot-starter-webmvc
+spring-boot-starter-webmvc-test
+spring-boot-starter-webservices
+spring-boot-starter-webservices-test
+spring-boot-starter-websocket
+spring-boot-starter-websocket-test
+spring-boot-starter-zipkin
+spring-boot-starter-zipkin-test
+
+
+
 === Package Organization
+
 The modularization also has an impact on the package structure of the project.
 Each module now starts with a dedicated `org.springframework.<module>`.
 Depending on the scope of the module, it can contain APIs, auto-configurations, actuator-related support, etc.
@@ -519,16 +714,19 @@ Depending on the scope of the module, it can contain APIs, auto-configurations, 
 
 
 === Considerations For Projects Building Their Own Starters
+
 Due to the modularization effort, supporting both Spring Boot 3 and Spring Boot 4 is strongly discouraged.
 
 
 
 === TestRestTemplate
+
 In the event of a compilation failure in your tests for `TestRestTemplate`, add a test-scoped dependency on `org.springframework.boot:spring-boot-resttestclient` and import `org.springframework.boot.resttestclient.TestRestTemplate`.
 
 
 
 === MongoDB
+
 Some properties for configuring MongoDB have been updated so that their names reflect whether or not Spring Data MongoDB is required.
 Many properties who names previously began with `spring.data.mongodb` now begin with `spring.mongodb`:
 

@@ -1,0 +1,189 @@
+
+== New and Noteworthy
+
+TIP: Check link:Spring-Boot-4.0.0-M1-Configuration-Changelog[the configuration changelog] for a complete overview of the changes in configuration.
+
+
+
+=== Milestones Available from Maven Central
+
+Starting with 4.0.0-M1, Spring Boot milestones (and release candidates) are now published to Maven Central in addition to https://repo.spring.io.
+
+
+
+=== Configuration Properties Metadata for External Types
+
+It is now possible for `@ConfigurationProperties`-annotated types to refer to types that are located in a different module.
+To source the metadata from those modules, you should add the annotation processor (if necessary) and flag the type with `@ConfigurationPropertiesSource`.
+
+See the {boot-docs}/specification/configuration-metadata/index.html[reference documentation] for more details.
+
+
+
+=== SSL Info
+
+Support for the certificate validity threshold has been removed from the SSL info contribution.
+A certificate that had a status of `WILL_EXPIRE_SOON` will now appear as `VALID`.
+The information about the start and end of a certificate's validity remains.
+
+
+
+=== SSL Health
+
+Certificate chains that contain one or more certificates that will expire within the configured threshold (`management.health.ssl.certificate-validity-warning-threshold`) are
+now listed in a new `expiringChains` entry in the details of the health response.
+The status `WILL_EXPIRE_SOON` is no longer used and expiring certificates will have a status of `VALID`.
+
+
+
+=== Task Decoration
+
+The auto-configurations for task scheduling and task execution now support multiple `TaskDecorator` beans.
+When the context contains multiple `TaskDecorator` beans, a `CompositeTaskDecorator` that delegates to them is created.
+The individual decorators are called in the ordered defined by `@Order` and `Ordered`.
+
+
+
+=== JmsClient
+
+The auto-configuration for JMS now includes support for the {framework-api-docs}/jms/core/JmsClient.html[new `JmsClient` API].
+The support for `JmsTemplate` and `JmsMessagingTemplate` is left unchanged.
+
+
+
+
+
+== New and Noteworthy
+
+TIP: Check link:Spring-Boot-4.0.0-M2-Configuration-Changelog[the configuration changelog] for a complete overview of the changes in configuration.
+
+
+
+=== Actuator Endpoint Optional Parameters
+
+Actuator endpoint parameters can be flagged optional using the new, technology-independent, `OptionalParameter` annotation.
+If you are using `JSpecify`, you can also use `org.jspecify.annotation.Nullable`.
+Finally, Kotlin null safety is now supported as well.
+
+
+
+=== Gradle 9
+
+Gradle 9 is now supported for building Spring Boot applications. Support for Gradle 8.x (8.14 or later) remains.
+
+
+=== @HttpServiceClient annotation support
+
+Any interfaces annotated with `@org.springframework.web.service.registry.HttpServiceClient` are now automatically registered if they are found in packages scanned by Spring Boot auto-configuration.
+
+We will be adding more documentation around this feature and general HTTP Service Client support in a later milestone.
+
+
+
+=== API Versioning
+
+Auto-configuration has been added for API Versioning {boot-docs}/reference/web/servlet.html#web.servlet.spring-mvc.api-versioning[with Spring MVC] and {boot-docs}/reference/web/reactive.html#web.reactive.webflux.api-versioning[with Spring WebFlux].
+API Versioning can be configured using the `spring.mvc.apiversion.\*` or `spring.webflux.apiversion.*` properties.
+For more advanced control, beans of type `ApiVersionResolver`, `ApiVersionParser` and `ApiVersionDeprecationHandler` can be defined. See the reference documentation ({boot-docs}/reference/web/servlet.html#web.servlet.spring-mvc.api-versioning[MVC], {boot-docs}/reference/web/reactive.html#web.reactive.webflux.api-versioning[WebFlux]) for further details.
+
+
+
+=== spring-boot-autoconfigure-classic
+
+A new module, `spring-boot-autoconfigure-classic` has been introduced.
+It provides a similar experience to the less-modular Spring Boot 3 by providing access to all of Spring Boot's auto-configuration classes without the transitive dependencies to which they react
+
+
+
+=== OpenTelemetry starter
+
+A new starter, `spring-boot-starter-opentelemetry` has been added.
+This starter brings in all necessary dependencies to export metrics and traces over OTLP.
+It will also auto-configure the OpenTelemetry SDK.
+
+
+
+=== Renamed Observability Modules
+
+The following modules have been renamed:
+
+- `spring-boot-metrics` -> `spring-boot-micrometer-metrics`
+- `spring-boot-observation` -> `spring-boot-micrometer-observation`
+- `spring-boot-tracing` -> `spring-boot-micrometer-tracing`
+
+Each module's root package has also been updated:
+
+- `org.springframework.boot.metrics` -> `org.springframework.boot.micrometer.metrics`
+- `org.springframework.boot.observation` -> `org.springframework.boot.micrometer.observation`
+- `org.springframework.boot.tracing` -> `org.springframework.boot.micrometer.tracing`
+
+
+
+
+
+
+== New and Noteworthy
+
+TIP: Check link:Spring-Boot-4.0.0-M3-Configuration-Changelog[the configuration changelog] for a complete overview of the changes in configuration.
+
+
+
+=== MongoDB
+
+
+==== Health Indicators
+
+The MongoDB health indicators have been reworked so that they no longer require Spring Data MongoDB. This allows health information to be provided when using the MongoDB Java Driver directly.
+
+As part of this change, the health indicators have moved from `spring-boot-data-mongodb` to `spring-boot-mongodb`. Their packages have also been updated accordingly.
+
+
+
+==== Properties
+
+A new property, `spring.data.mongodb.representation.big-decimal`, has been introduced to control how Spring Data MongoDB stores `BigDecimal` (and `BigInteger`) values in MongoDB.
+
+A number of properties have also been renamed. See the https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide#mongodb[migration guide] for details.
+
+
+
+=== Jackson
+
+`spring.jackson.datetime.<feature-name>` properties can be used to enable and disable `DataTimeFeature` settings on the auto-configured `JsonMapper`.
+
+
+
+=== Kotlin Serialization
+
+Spring Boot now ships a new "spring-boot-kotlin-serialization" module and corresponding "spring-boot-kotlin-serialization-starter" for Kotlin Serialization support.
+This will contribute a `Json` bean and configure it with the available `spring.kotlin.serialization.*` properties.
+Note that a `HttpMessageConverter` will be also contributed to the application and will be set ahead of other JSON converters (acting as fallbacks).
+
+
+== New and Noteworthy
+TIP: Check link:Spring-Boot-4.0.0-RC1-Configuration-Changelog[the configuration changelog] for a complete overview of the changes in configuration.
+
+
+=== RestTestClient
+
+Support for the newly introduced {framework-docs}/testing/resttestclient.html[RestTestClient] has been added.
+
+With a regular `@SpringBootTest` or when `@AutoConfigureMockMvc` is used, you can autowire a `RestTestClient` that operates on the underlying `MockMvc` instance.
+
+For integration tests, i.e. `@SpringBootTest` with either a defined or random port, a `RestTestClient` can be injected to target the running server.
+
+
+
+=== Redis Static Master/Replica
+
+Auto-configuration for Static Master/Replica has been added.
+This feature is only supported by Lettuce.
+
+To use it, provide the list of static nodes using the new `spring.data.redis.masterreplica.nodes` property.
+
+
+
+=== Redis Observability
+
+The Redis auto-configuration has been improved to auto-configure `MicrometerTracing`, rather than `MicrometerCommandLatencyRecorder`.
+The former operates on the Observation API and provides both metrics and spans.
