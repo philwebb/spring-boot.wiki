@@ -127,8 +127,6 @@ You will also need to make dependency modifications if your current application 
 The following table shows the "`starter`" POM you should be using to support a specific technology:
 
 
-===== Core Starters
-
 |===
 | Technology |Main Dependency|Test Dependency
 
@@ -153,14 +151,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | Reactor
 | `spring-boot-starter-reactor`
 | `spring-boot-starter-reactor-test`
-|===
 
-
-
-===== Web Server Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Web Server Starters_*
 
 | Jetty
 | `spring-boot-starter-jetty`
@@ -173,13 +165,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | Tomcat
 | `spring-boot-starter-tomcat`
 | _none_
-|===
 
-
-===== Web Client Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Web Client Starters_*
 
 | Spring's Imperative `RestClient` and `RestTemplate`
 | `spring-boot-starter-restclient`
@@ -188,14 +175,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | Spring's Reactive `WebClient`
 | `spring-boot-starter-webclient`
 | `spring-boot-starter-webclient-test`
-|===
 
-
-
-===== Web Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Web Starters_*
 
 | Spring GraphQL
 | `spring-boot-starter-graphql`
@@ -224,14 +205,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | Spring Webservices
 | `spring-boot-starter-webservices`
 | `spring-boot-starter-webservices-test`
-|===
 
-
-
-===== Data Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Data Starters_*
 
 | Cassandra
 | `spring-boot-starter-cassandra`
@@ -276,14 +251,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | R2DBC
 | `spring-boot-starter-r2dbc`
 | `spring-boot-starter-r2dbc-test`
-|===
 
-
-
-===== Spring Data Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Spring Data Starters_*
 
 | Spring Data Cassandra
 | `spring-boot-starter-data-cassandra` or `spring-boot-starter-data-cassandra-reactive`
@@ -328,13 +297,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | Spring Data REST
 | `spring-boot-starter-data-rest`
 | `spring-boot-starter-data-rest-test`
-|===
 
-
-===== IO Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_IO Starters_*
 
 | Hazelcast
 | `spring-boot-starter-hazelcast`
@@ -363,13 +327,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | Spring Batch (without JDBC)
 | `spring-boot-starter-batch`
 | `spring-boot-starter-batch-test`
-|===
 
-
-===== JSON Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_JSON Starters_*
 
 | GSON
 | `spring-boot-starter-gson`
@@ -382,13 +341,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | JSONB
 | `spring-boot-starter-jsonb`
 | `spring-boot-starter-jsonb-test`
-|===
 
-
-===== Messaging Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Messaging Starters_*
 
 | ActiveMQ 
 | `spring-boot-starter-activemq`
@@ -425,14 +379,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | Websockets
 | `spring-boot-starter-websocket`
 | `spring-boot-starter-websocket-test`
-|===
 
-
-
-===== Security Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Security Starters_*
 
 | Spring Security
 | `spring-boot-starter-security`
@@ -453,14 +401,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | Spring Security SAML
 | `spring-boot-starter-security-saml2`
 | `spring-boot-starter-security-saml2-test`
-|===
 
-
-
-===== Templating Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Templating Starters_*
 
 | Freemarker 
 | `spring-boot-starter-freemarker`
@@ -477,14 +419,8 @@ The following table shows the "`starter`" POM you should be using to support a s
 | Thymeleaf
 | `spring-boot-starter-thymeleaf`
 | `spring-boot-starter-thymeleaf-test`
-|===
 
-
-
-===== Metrics and Monitoring Starters
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Production-Ready Starters_*
 
 | Actuator
 | `spring-boot-starter-actuator`
@@ -505,12 +441,10 @@ The following table shows the "`starter`" POM you should be using to support a s
 
 If you prefer to not use "`starter`" POMs, you can instead declare direct module dependencies:
 
-
-
-===== Core Modules
-
 |===
 | Technology |Main Dependency|Test Dependency
+
+3+| *_Core Modules_*
 
 | AspectJ
 | `spring-boot-starter-aspectj`
@@ -531,14 +465,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | Reactor
 | `spring-boot-reactor`
 | _none_
-|===
 
-
-
-===== Web Server Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Web Server Modules_*
 
 | Jetty
 | `spring-boot-jetty`
@@ -551,13 +479,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | Tomcat
 | `spring-boot-tomcat`
 | _none_
-|===
 
-
-===== Web Client Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Web Client Modules_*
 
 | Spring's Imperative `RestClient` and `RestTemplate`
 | `spring-boot-restclient`
@@ -566,14 +489,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | Spring's Reactive `WebClient`
 | `spring-boot-webclient`
 | `spring-boot-webclient-test`
-|===
 
-
-
-===== Web Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Web Modules_*
 
 | Spring GraphQL
 | `spring-boot-graphql`
@@ -602,14 +519,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | Spring Webservices
 | `spring-boot-webservices`
 | `spring-boot-webservices-test`
-|===
 
-
-
-===== Data Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Data Modules_*
 
 | Cassandra
 | `spring-boot-cassandra`
@@ -654,14 +565,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | R2DBC
 | `spring-boot-r2dbc`
 | _none_
-|===
 
-
-
-===== Spring Data Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Spring Data Modules_*
 
 | Spring Data Cassandra
 | `spring-boot-data-cassandra` or `spring-boot-starter-data-cassandra-reactive`
@@ -706,13 +611,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | Spring Data REST
 | `spring-boot-data-rest`
 | _none_
-|===
 
-
-===== IO Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_IO Modules_*
 
 | Hazelcast
 | `spring-boot-hazelcast`
@@ -741,13 +641,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | Spring Batch (without JDBC)
 | `spring-boot-batch`
 | _none_
-|===
 
-
-===== JSON Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_JSON Modules_*
 
 | GSON
 | `spring-boot-gson`
@@ -760,13 +655,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | JSONB
 | `spring-boot-jsonb`
 | _none_
-|===
 
-
-===== Messaging Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Messaging Modules_*
 
 | ActiveMQ 
 | `spring-boot-activemq`
@@ -803,14 +693,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | Websockets
 | `spring-boot-websocket`
 | _none_
-|===
 
-
-
-===== Security Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Security Modules_*
 
 | Spring Security
 | `spring-boot-security`
@@ -831,14 +715,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | Spring Security SAML
 | `spring-boot-security-saml2`
 | _none_
-|===
 
-
-
-===== Templating Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Templating Modules_*
 
 | Freemarker 
 | `spring-boot-freemarker`
@@ -855,14 +733,8 @@ If you prefer to not use "`starter`" POMs, you can instead declare direct module
 | Thymeleaf
 | `spring-boot-thymeleaf`
 | _none_
-|===
 
-
-
-===== Metrics and Monitoring Modules
-
-|===
-| Technology |Main Dependency|Test Dependency
+3+| *_Production-Ready Modules_*
 
 | Open Telemetry
 | `spring-boot-opentelemetry`
@@ -968,7 +840,7 @@ NOTE: The deprecated form of the `EnvironmentPostProcessor` is still available i
 
 
 
-=== Property Mapper API Changes
+==== Property Mapper API Changes
 
 The `PropertyMapper` class no longer calls adapter or predicate methods by default when the source value is `null`.
 This has removed the need for the `alwaysApplyingNotNull()` method which has been removed.
@@ -1124,14 +996,14 @@ These are equivelent to the `spring.jackson` properties provided by Spring Boot 
 
 
 
-=== Removed Support for javax.annotations.NonNull and org.springframework.lang.Nullable
+==== Removed Support for javax.annotations.NonNull and org.springframework.lang.Nullable
 
 Actuator endpoint parameters no longer can use `javax.annotations.NonNull` to declare that a parameter is optional.
 If you are using this annotation, you should migrate to `org.jspecify.annotations.Nullable`.
 
 
 
-=== Liveness and Readiness Probes
+==== Liveness and Readiness Probes
 
 The liveness and readiness probes are now enabled by default.
 This means the health endpoint now exposes the `liveness` and `readiness` groups by default.
@@ -1165,7 +1037,7 @@ Properties that previously began with `spring.session.redis` now begin with `spr
 
 
 
-=== HttpMessageConverters deprecation
+==== HttpMessageConverters Deprecation
 
 This release deprecates Spring Boot's `HttpMessageConverters` because https://github.com/spring-projects/spring-framework/issues/33894[Spring Framework improved the converter configuration in the traditional stack]. 
 `HttpMessageConverters` had several issues, including the fact that it conflates client and server converters.
@@ -1174,7 +1046,7 @@ If your application declares a custom `org.springframework.boot.http.converter.a
 
 
 
-=== Upgrading Data
+=== Upgrading Data Features
 
 
 
@@ -1200,7 +1072,7 @@ The `spring.dao.exceptiontranslation.enabled` property is no longer supported.
 Please use `spring.persistence.exceptiontranslation.enabled` instead.
 
 
-=== MongoDB
+==== MongoDB
 
 Some properties for configuring MongoDB have been updated so that their names reflect whether or not Spring Data MongoDB is required.
 Many properties who names previously began with `spring.data.mongodb` now begin with `spring.mongodb`:
